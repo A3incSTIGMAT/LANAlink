@@ -9,39 +9,46 @@
   },
   "theme": {
     "style": "glass",
-    "radius": 16
+    "radius": 18
   },
   "links": [
     {
-      "title": "🔮 Лана Таро",
-      "subtitle": "Карта дня и расклады в Telegram",
-      "url": "https://t.me/LANA_TARO_app_bot?startapp",
-      "icon": "telegram",
+      "title": "Instagram",
+      "url": "https://www.instagram.com/lanawolfyy?xtok=MWtqcHFtZHE0Nm5tMQ==",
+      "icon": "instagram",
+      "subtitle": "Фото, Reels и сторис",
+      "group": "Соцсети",
       "featured": true
     },
     {
-      "title": "📸 Мой Instagram",
-      "url": "https://www.instagram.com/lanawolfyy?xtok=MWtqcHFtZHE0Nm5tMQ==",
-      "icon": "instagram"
-    },
-    {
-      "title": "🎮 Смотреть стримы",
-      "url": "https://www.twitch.tv/lanatwitchh",
-      "icon": "twitch"
-    },
-    {
-      "title": "💬 Мой Telegram-канал",
+      "title": "Telegram",
       "url": "https://t.me/lanawolfyyy",
-      "icon": "telegram"
+      "icon": "telegram",
+      "subtitle": "Личный канал Ланы"
     },
     {
-      "title": "🛡️ Бот 24/7 с безопасным интернетом",
+      "title": "Twitch",
+      "url": "https://www.twitch.tv/lanatwitchh",
+      "icon": "twitch",
+      "subtitle": "Прямые эфиры"
+    },
+    {
+      "title": "Лана Таро",
+      "subtitle": "Карта дня и расклады в Telegram",
+      "url": "https://t.me/LANA_TARO_app_bot?startapp",
+      "icon": "moon",
+      "featured": false,
+      "group": "Проекты"
+    },
+    {
+      "title": "Lana Pay Service",
       "url": "https://t.me/LanaPayServiceBot",
-      "icon": "telegram"
+      "icon": "shield",
+      "subtitle": "Бот 24/7 для безопасного интернета"
     }
   ],
   "seo": {
-    "title": "Lana Wolfyy | Лана Таро, стримы и соцсети",
-    "description": "Лана Таро, стримы Lana Wolfyy и ссылки на Telegram и Instagram."
+    "title": "Lana Wolfyy | Соцсети и проекты",
+    "description": "Instagram, Telegram и Twitch Lana Wolfyy. Лана Таро и Lana Pay Service."
   }
 }
