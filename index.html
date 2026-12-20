@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>lyink</title>
-  <meta name="description" content="">
-  <meta property="og:title" content="">
-  <meta property="og:description" content="">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lana Wolfyy | Лана Таро, стримы и соцсети</title>
+  <meta name="description" content="Лана Таро, стримы Lana Wolfyy и ссылки на Telegram и Instagram.">
+  <meta property="og:title" content="Lana Wolfyy | Лана Таро, стримы и соцсети">
+  <meta property="og:description" content="Лана Таро, стримы Lana Wolfyy и ссылки на Telegram и Instagram.">
   <meta property="og:type" content="website">
   <style>
     @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
@@ -140,6 +140,24 @@
       box-shadow: var(--shadow);
     }
     .link-btn:active { transform: scale(0.98); }
+    .link-btn:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+    .link-btn-featured { background: rgba(67, 43, 107, 0.88); }
+    .link-btn-featured:hover { background: rgba(83, 53, 129, 0.95); }
+    .link-subtitle {
+      display: block;
+      margin-top: 4px;
+      color: #f0e5ff;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0;
+      line-height: 1.35;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      body .animate-in { animation: none; opacity: 1; }
+      body .link-btn, body .link-arrow { transition: none; }
+      body .link-btn:hover, body .link-btn:active,
+      body .link-btn:hover .link-arrow { transform: none; }
+    }
 
     .link-icon {
       width: 34px;
@@ -153,6 +171,8 @@
     .link-icon svg { width: 20px; height: 20px; }
     .link-text {
       flex: 1;
+      min-width: 0;
+      overflow-wrap: anywhere;
       text-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
     }
     .link-arrow {
@@ -479,6 +499,7 @@
         a.target = '_blank';
         a.rel = 'noopener noreferrer';
         a.className = 'link-btn animate-in';
+        if (link.featured) a.classList.add('link-btn-featured');
         a.style.animationDelay = (0.2 + i * 0.05) + 's';
 
         const iconName = link.icon || 'link';
@@ -500,6 +521,12 @@
         const text = document.createElement('span');
         text.className = 'link-text';
         text.textContent = t(link.title, config, lang);
+        if (link.subtitle) {
+          const subtitle = document.createElement('span');
+          subtitle.className = 'link-subtitle';
+          subtitle.textContent = t(link.subtitle, config, lang);
+          text.appendChild(subtitle);
+        }
 
         const arrow = document.createElement('span');
         arrow.className = 'link-arrow';
@@ -602,6 +629,7 @@
           fetch('config.json'),
           loadIcons()
         ]);
+        if (!configRes.ok) throw new Error('Config HTTP ' + configRes.status);
         const config = await configRes.json();
         const lang = detectLang(config);
 
@@ -614,7 +642,7 @@
         }
 
         // Remove loading
-        document.getElementById('loading').remove();
+        const loading = document.getElementById('loading');
 
         // Background
         renderBackground(config.background);
@@ -647,9 +675,10 @@
         }
 
         document.body.appendChild(container);
+        loading.remove();
 
       } catch (e) {
-        document.getElementById('loading').textContent = 'Failed to load config.json';
+        document.getElementById('loading').textContent = 'Не удалось загрузить ссылки. Обновите страницу.';
         console.error(e);
       }
     }
