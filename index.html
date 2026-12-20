@@ -414,12 +414,32 @@
       .lana-ambient > span, .links .link-btn[data-platform] { transition:none; }
       .links .link-btn[data-platform]::after { animation:none; opacity:.44; transition:none; }
     }
+
+    /* An orbiting beam follows the actual rounded card outline. */
+    .links .link-btn[data-platform]::after { content:none !important; }
+    .lana-orbit { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:1; }
+    .lana-orbit rect {
+      fill:none; stroke-linecap:round;
+      stroke-dashoffset:var(--beam-start,0px);
+      animation:lana-neon-orbit 4.8s linear var(--tone-delay,0s) infinite;
+    }
+    .lana-orbit .trail {
+      stroke:rgb(var(--card-tone, 177 152 225) / .86); stroke-width:4; stroke-dasharray:20 80;
+      filter:drop-shadow(0 0 3px rgb(var(--card-tone, 177 152 225) / .86));
+    }
+    .lana-orbit .head {
+      --beam-start:-12px;
+      stroke:#fff5ff; stroke-width:2; stroke-dasharray:8 92;
+      filter:drop-shadow(0 0 2px rgb(var(--card-tone, 177 152 225)));
+    }
+    @keyframes lana-neon-orbit { to { stroke-dashoffset:calc(var(--beam-start,0px) - 100px); } }
+    @media (prefers-reduced-motion: reduce) { .lana-orbit { display:none; } .lana-orbit rect { animation:none; } }
   </style>
 </head>
 <body>
 <div class="lana-ambient" aria-hidden="true"><span data-tone="instagram"></span><span data-tone="telegram"></span><span data-tone="twitch"></span><span data-tone="moon"></span><span data-tone="shield"></span></div>
   <img id="lana-static-bg" class="bg-media" src="assets/background.png" alt=""><div id="lana-static-overlay" class="bg-overlay"></div>
-  <div class="container" id="lana-static" data-release="color-motion">
+  <div class="container" id="lana-static" data-release="orbit">
     <div class="profile"><div class="avatar"><img src="assets/avatar.png" alt=""></div><h1 class="profile-name">Lana Wolfyy</h1><p class="profile-bio">🖤 Content Creator · 📍 Chelyabinsk</p></div>
     <div class="links" aria-label="Ссылки Ланы"><h2 class="link-group-label">Соцсети</h2><a href="https://www.instagram.com/lanawolfyy?xtok=MWtqcHFtZHE0Nm5tMQ==" target="_blank" rel="noopener noreferrer" class="link-btn link-btn-featured" data-platform="instagram"><div class="link-icon"><svg aria-hidden="true" viewBox="0 0 24 24">
     <rect x="2" y="2" width="20" height="20" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/>
@@ -435,6 +455,44 @@
   </div>
 
   <script>
+    (() => {
+      const ns = 'http://www.w3.org/2000/svg';
+      const beams = new Map();
+      const svgNode = (tag, attrs) => {
+        const node = document.createElementNS(ns, tag);
+        for (const [key, val] of Object.entries(attrs)) node.setAttribute(key, val);
+        return node;
+      };
+      const measure = (card) => {
+        const beam = beams.get(card);
+        const w = card.clientWidth, h = card.clientHeight;
+        if (!beam || w < 8 || h < 8) return;
+        beam.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
+        const radius = Math.max(0, (parseFloat(getComputedStyle(card).borderTopLeftRadius) || 18) - 3);
+        for (const rect of beam.children) {
+          rect.setAttribute('width', w - 6);
+          rect.setAttribute('height', h - 6);
+          rect.setAttribute('rx', radius);
+        }
+      };
+      const sizing = typeof ResizeObserver === 'function' ? new ResizeObserver(entries => entries.forEach(e => measure(e.target))) : null;
+      const mount = () => {
+        for (const [card] of beams) if (!card.isConnected) { sizing?.unobserve(card); beams.delete(card); }
+        for (const card of document.querySelectorAll('.links .link-btn[data-platform]')) {
+          if (beams.has(card)) continue;
+          const beam = svgNode('svg', {class:'lana-orbit', 'aria-hidden':'true', focusable:'false'});
+          for (const type of ['trail','head']) beam.append(svgNode('rect', {class:type,x:'3',y:'3',pathLength:'100'}));
+          beams.set(card, beam);
+          card.append(beam);
+          measure(card);
+          sizing?.observe(card);
+        }
+      };
+      mount();
+      new MutationObserver(mount).observe(document.body, {childList:true});
+      if (!sizing) window.addEventListener('resize', () => beams.forEach((_, card) => measure(card)), {passive:true});
+    })();
+
     (() => {
       const known = new Set(["instagram","telegram","twitch","moon","shield"]);
       let picked = null;
@@ -834,7 +892,7 @@
           });
         }
 
-        container.dataset.release = 'color-motion';
+        container.dataset.release = 'orbit';
         initial.replaceWith(container);
         document.getElementById('lana-static-bg').remove();
         document.getElementById('lana-static-overlay').remove();
