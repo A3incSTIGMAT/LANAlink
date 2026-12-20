@@ -370,11 +370,56 @@
     .link-btn-twitch .link-arrow { display:none; }
     .link-cta { display:inline-flex; gap:5px; padding:5px 8px; margin-top:7px; background:#f6eeff; border-radius:7px; color:#351565; font-size:12px; font-weight:750; text-shadow:none; max-width:100%; align-items:center; }
     .link-cta span { flex-shrink:0; }
+
+    .lana-ambient { position:fixed; z-index:0; inset:0; pointer-events:none; overflow:hidden; }
+    .lana-ambient > span {
+      position:absolute; inset:0; opacity:0;
+      background:radial-gradient(ellipse at 38% 22%,rgb(var(--card-tone) / .48),transparent 62%),
+                 radial-gradient(ellipse at 95% 78%,rgb(var(--card-tone) / .24),transparent 58%);
+      transition:opacity .55s ease;
+    }
+    .links .link-btn[data-platform] { border-color:rgb(var(--card-tone, 177 152 225) / .52); transition:border-color .22s ease, box-shadow .22s ease, background-color .22s ease, transform .2s ease; }
+    .links .link-btn[data-platform]::after {
+      content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none; opacity:.34;
+      box-shadow:inset 0 0 14px rgb(var(--card-tone, 177 152 225) / .52);
+      animation:lana-card-glow 8s ease-in-out var(--tone-delay, 0s) infinite; transition:opacity .22s ease;
+    }
+    @keyframes lana-card-glow { 0%,100% {opacity:.24} 50% {opacity:.69} }
+    
+    .link-btn[data-platform="instagram"], .lana-ambient [data-tone="instagram"] { --card-tone:234 98 165; --tone-delay:0s; }
+    body[data-lana-tone="instagram"] .lana-ambient [data-tone="instagram"] { opacity:1; }
+    body[data-lana-tone="instagram"] .links .link-btn[data-platform="instagram"] { border-color:rgb(var(--card-tone) / .95); box-shadow:0 0 19px rgb(var(--card-tone) / .36); }
+    body[data-lana-tone="instagram"] .links .link-btn[data-platform="instagram"]::after { animation:none; opacity:1; }
+
+    .link-btn[data-platform="telegram"], .lana-ambient [data-tone="telegram"] { --card-tone:77 189 252; --tone-delay:-1.6s; }
+    body[data-lana-tone="telegram"] .lana-ambient [data-tone="telegram"] { opacity:1; }
+    body[data-lana-tone="telegram"] .links .link-btn[data-platform="telegram"] { border-color:rgb(var(--card-tone) / .95); box-shadow:0 0 19px rgb(var(--card-tone) / .36); }
+    body[data-lana-tone="telegram"] .links .link-btn[data-platform="telegram"]::after { animation:none; opacity:1; }
+
+    .link-btn[data-platform="twitch"], .lana-ambient [data-tone="twitch"] { --card-tone:177 116 255; --tone-delay:-3.1s; }
+    body[data-lana-tone="twitch"] .lana-ambient [data-tone="twitch"] { opacity:1; }
+    body[data-lana-tone="twitch"] .links .link-btn[data-platform="twitch"] { border-color:rgb(var(--card-tone) / .95); box-shadow:0 0 19px rgb(var(--card-tone) / .36); }
+    body[data-lana-tone="twitch"] .links .link-btn[data-platform="twitch"]::after { animation:none; opacity:1; }
+
+    .link-btn[data-platform="moon"], .lana-ambient [data-tone="moon"] { --card-tone:211 159 255; --tone-delay:-4.7s; }
+    body[data-lana-tone="moon"] .lana-ambient [data-tone="moon"] { opacity:1; }
+    body[data-lana-tone="moon"] .links .link-btn[data-platform="moon"] { border-color:rgb(var(--card-tone) / .95); box-shadow:0 0 19px rgb(var(--card-tone) / .36); }
+    body[data-lana-tone="moon"] .links .link-btn[data-platform="moon"]::after { animation:none; opacity:1; }
+
+    .link-btn[data-platform="shield"], .lana-ambient [data-tone="shield"] { --card-tone:54 219 185; --tone-delay:-6.2s; }
+    body[data-lana-tone="shield"] .lana-ambient [data-tone="shield"] { opacity:1; }
+    body[data-lana-tone="shield"] .links .link-btn[data-platform="shield"] { border-color:rgb(var(--card-tone) / .95); box-shadow:0 0 19px rgb(var(--card-tone) / .36); }
+    body[data-lana-tone="shield"] .links .link-btn[data-platform="shield"]::after { animation:none; opacity:1; }
+    @media (prefers-reduced-motion: reduce) {
+      .lana-ambient > span, .links .link-btn[data-platform] { transition:none; }
+      .links .link-btn[data-platform]::after { animation:none; opacity:.44; transition:none; }
+    }
   </style>
 </head>
 <body>
-<img id="lana-static-bg" class="bg-media" src="assets/background.png" alt=""><div id="lana-static-overlay" class="bg-overlay"></div>
-  <div class="container" id="lana-static" data-release="stream-card">
+<div class="lana-ambient" aria-hidden="true"><span data-tone="instagram"></span><span data-tone="telegram"></span><span data-tone="twitch"></span><span data-tone="moon"></span><span data-tone="shield"></span></div>
+  <img id="lana-static-bg" class="bg-media" src="assets/background.png" alt=""><div id="lana-static-overlay" class="bg-overlay"></div>
+  <div class="container" id="lana-static" data-release="color-motion">
     <div class="profile"><div class="avatar"><img src="assets/avatar.png" alt=""></div><h1 class="profile-name">Lana Wolfyy</h1><p class="profile-bio">🖤 Content Creator · 📍 Chelyabinsk</p></div>
     <div class="links" aria-label="Ссылки Ланы"><h2 class="link-group-label">Соцсети</h2><a href="https://www.instagram.com/lanawolfyy?xtok=MWtqcHFtZHE0Nm5tMQ==" target="_blank" rel="noopener noreferrer" class="link-btn link-btn-featured" data-platform="instagram"><div class="link-icon"><svg aria-hidden="true" viewBox="0 0 24 24">
     <rect x="2" y="2" width="20" height="20" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/>
@@ -390,6 +435,32 @@
   </div>
 
   <script>
+    (() => {
+      const known = new Set(["instagram","telegram","twitch","moon","shield"]);
+      let picked = null;
+      const linkAt = (t) => t instanceof Element ? t.closest('a.link-btn[data-platform]') : null;
+      const show = (link) => {
+        const tone = link?.dataset.platform || picked;
+        if (known.has(tone)) document.body.dataset.lanaTone = tone;
+        else delete document.body.dataset.lanaTone;
+      };
+      document.addEventListener('pointerover', (e) => {
+        if (e.pointerType === 'mouse') show(linkAt(e.target));
+      });
+      document.addEventListener('pointerout', (e) => {
+        if (e.pointerType === 'mouse' && linkAt(e.target) && linkAt(e.target) !== linkAt(e.relatedTarget)) show(linkAt(e.relatedTarget));
+      });
+      document.addEventListener('focusin', (e) => show(linkAt(e.target)));
+      document.addEventListener('focusout', (e) => {
+        if (linkAt(e.target)) show(linkAt(e.relatedTarget));
+      });
+      document.addEventListener('click', (e) => {
+        const link = linkAt(e.target);
+        picked = link?.dataset.platform || null;
+        show(link);
+      }, true);
+    })();
+
     const ICON_COLORS = {
       twitch: '#d8baff', moon: '#e3c9ff', shield: '#b3ddff',
       whatsapp: '#25D366',
@@ -763,7 +834,7 @@
           });
         }
 
-        container.dataset.release = 'stream-card';
+        container.dataset.release = 'color-motion';
         initial.replaceWith(container);
         document.getElementById('lana-static-bg').remove();
         document.getElementById('lana-static-overlay').remove();
